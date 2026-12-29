@@ -1,0 +1,57 @@
+{
+  "manifest_version": 3,
+  "name": "Hide Shocked Faces",
+  "version": "0.1.0",
+  "description": "Detects shocked/clickbait faces in YouTube thumbnails using @vladmandic/face-api and hides the face or video suggestion.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "hide-shocked-faces@local.addon",
+      "strict_min_version": "121.0"
+    }
+  },
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://i.ytimg.com/*",
+    "https://yt3.ggpht.com/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self';"
+  },
+  "background": {
+    "scripts": [
+      "src/shared/defaults.js",
+      "lib/face-api.js",
+      "src/background/analyzer.js"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://m.youtube.com/*"
+      ],
+      "js": [
+        "src/shared/defaults.js",
+        "src/content/youtube.js"
+      ],
+      "css": [
+        "src/content/youtube.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Hide Shocked Faces",
+    "default_icon": {
+      "48": "icons/icon.svg",
+      "96": "icons/icon.svg"
+    },
+    "default_popup": "src/popup/popup.html"
+  }
+}

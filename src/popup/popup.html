@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hide Shocked Faces</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="panel">
+      <header class="header">
+        <div class="brand">
+          <img src="../../icons/icon.svg" alt="" class="logo" />
+          <h1>Hide Shocked Faces</h1>
+        </div>
+        <label class="switch" title="Enable or disable extension">
+          <input id="enabled" type="checkbox" />
+          <span class="slider"></span>
+        </label>
+      </header>
+
+      <section class="field">
+        <label for="mode">Action when shocked face is detected</label>
+        <select id="mode">
+          <option value="hide-face">Hide face (opaque cover)</option>
+          <option value="blur-face">Blur face</option>
+          <option value="hide-video">Hide whole video suggestion</option>
+        </select>
+      </section>
+
+      <section class="field">
+        <label for="detector">Face detector model</label>
+        <select id="detector">
+          <option value="tiny">Tiny Face Detector (~190 KB, fast)</option>
+          <option value="ssd">SSD MobileNet v1 (~5.4 MB, accurate)</option>
+        </select>
+      </section>
+
+      <section class="field">
+        <div class="label-row">
+          <label for="surprisedThreshold">Shocked threshold</label>
+          <output id="surprisedThresholdValue" for="surprisedThreshold">55%</output>
+        </div>
+        <input id="surprisedThreshold" type="range" min="0.10" max="0.95" step="0.05" />
+      </section>
+
+      <section class="field">
+        <div class="label-row">
+          <label for="facePadding">Face mask padding</label>
+          <output id="facePaddingValue" for="facePadding">15%</output>
+        </div>
+        <input id="facePadding" type="range" min="0" max="0.40" step="0.05" />
+      </section>
+
+      <section class="checks">
+        <label class="checkbox-row">
+          <input id="includeFearful" type="checkbox" />
+          <span>Count fearful (<code>surprised + 0.5 × fearful</code>)</span>
+        </label>
+        <label class="checkbox-row">
+          <input id="debug" type="checkbox" />
+          <span>Debug overlay (show boxes &amp; scores)</span>
+        </label>
+      </section>
+
+      <section class="status-card" id="statusCard">
+        <div class="status-row">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">Checking analyzer…</span>
+        </div>
+        <div class="status-meta" id="statusMeta"></div>
+        <div class="status-actions">
+          <button type="button" id="clearCacheBtn">Clear cache</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="../shared/defaults.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,71 @@
+.hsf-relative-container {
+  position: relative !important;
+}
+
+.hsf-overlay-layer {
+  position: absolute;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.hsf-face-mask {
+  position: absolute;
+  box-sizing: border-box;
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+.hsf-face-cover {
+  background: #18181b;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+.hsf-face-blur {
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  background: rgba(24, 24, 27, 0.25);
+}
+
+.hsf-hidden-video {
+  display: none !important;
+}
+
+.hsf-debug-box {
+  position: absolute;
+  box-sizing: border-box;
+  border: 2px dashed;
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.hsf-debug-shocked {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.12);
+}
+
+.hsf-debug-ok {
+  border-color: #22c55e;
+  background: rgba(34, 197, 94, 0.08);
+}
+
+.hsf-debug-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateY(-100%);
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.78);
+}
+
+.hsf-debug-shocked .hsf-debug-label {
+  background: rgba(220, 38, 38, 0.9);
+}
